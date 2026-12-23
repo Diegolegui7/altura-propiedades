@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Altura Propiedades · Conocé tu próxima casa desde el aire</title>
+<meta name="description" content="Inmobiliaria con relevamiento aéreo: cada propiedad con video de drone, entorno y recorrido completo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --verde:#15241f; --verde-2:#22362f; --arena:#f3eee6; --arena-2:#e7dfd2;
+  --teja:#c4653a; --teja-2:#a9522c; --texto:#2a2a27; --suave:#6d6a62; --blanco:#fff;
+  --radio:14px; --ancho:1180px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,system-ui,sans-serif;color:var(--texto);background:var(--arena);line-height:1.6;overflow-x:hidden}
+img,video{display:block;width:100%;height:100%;object-fit:cover}
+a{color:inherit;text-decoration:none}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:600;line-height:1.15;color:var(--verde)}
+.contenedor{max-width:var(--ancho);margin:0 auto;padding:0 24px}
+.etiqueta{display:inline-block;font-size:.78rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--teja)}
+.boton{display:inline-flex;align-items:center;gap:8px;padding:14px 26px;border-radius:999px;background:var(--teja);color:#fff;font-weight:600;border:0;cursor:pointer;transition:background .2s,transform .2s}
+.boton:hover{background:var(--teja-2);transform:translateY(-1px)}
+.boton.claro{background:transparent;border:1.5px solid rgba(255,255,255,.7)}
+.boton.claro:hover{background:rgba(255,255,255,.12)}
+/* fondo de respaldo mientras no estén las tomas */
+.media{position:relative;overflow:hidden;background:linear-gradient(135deg,#9fb39a 0%,#d9b48a 55%,#c4653a 100%)}
+
+/* ---------- header ---------- */
+.header{position:fixed;inset:0 0 auto 0;z-index:50;transition:background .3s,box-shadow .3s}
+.header .contenedor{display:flex;align-items:center;justify-content:space-between;height:76px}
+.logo{display:flex;align-items:center;gap:10px;color:#fff;font-family:Fraunces,serif;font-size:1.35rem;font-weight:600}
+.logo svg{width:30px;height:30px}
+.nav{display:flex;gap:32px;color:#fff;font-weight:500;font-size:.95rem}
+.nav a{opacity:.9}.nav a:hover{opacity:1}
+.header.solido{background:var(--verde);box-shadow:0 2px 20px rgba(0,0,0,.15)}
+.header .boton{padding:10px 20px;font-size:.9rem}
+
+/* ---------- hero ---------- */
+.hero{position:relative;height:100vh;min-height:640px;color:#fff;display:flex;align-items:flex-end}
+.hero .media{position:absolute;inset:0}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,20,16,.72) 0%,rgba(10,20,16,.45) 45%,rgba(10,20,16,.05) 80%),linear-gradient(180deg,rgba(10,20,16,.55) 0%,rgba(10,20,16,0) 22%,rgba(10,20,16,0) 60%,rgba(10,20,16,.6) 100%)}
+.hero-contenido{position:relative;z-index:2;padding-bottom:72px;width:100%}
+.hero h1{color:#fff;font-size:clamp(2.4rem,5.5vw,4.4rem);max-width:780px;margin:14px 0 18px}
+.hero p{font-size:1.15rem;max-width:560px;opacity:.92}
+.hero .etiqueta{color:#f2c7a8}
+.buscador{margin-top:34px;display:grid;grid-template-columns:1.3fr 1fr 1fr auto;gap:2px;background:rgba(255,255,255,.18);backdrop-filter:blur(10px);border-radius:16px;padding:6px;max-width:860px}
+.buscador label{display:flex;flex-direction:column;padding:10px 16px;background:#fff;color:var(--texto);font-size:.72rem;font-weight:600;text-transform:uppercase;letter-spacing:.08em}
+.buscador label:first-child{border-radius:12px 0 0 12px}
+.buscador select{border:0;font:500 1rem Inter,sans-serif;color:var(--verde);background:transparent;margin-top:2px;outline:none;text-transform:none;letter-spacing:0}
+.buscador .boton{border-radius:0 12px 12px 0}
+.vuelo{position:absolute;right:100px;bottom:40px;z-index:2;display:flex;align-items:center;gap:8px;font-size:.8rem;opacity:.85}
+.vuelo i{width:8px;height:8px;border-radius:50%;background:#ff5a4f;animation:rec 1.4s infinite}
+@keyframes rec{50%{opacity:.25}}
+
+/* ---------- franja ---------- */
+.franja{background:var(--verde);color:#e9e3d8}
+.franja .contenedor{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;padding:34px 24px}
+.franja b{display:block;font-family:Fraunces,serif;font-size:1.9rem;color:#fff;font-weight:600}
+.franja span{font-size:.9rem;opacity:.8}
+
+/* ---------- secciones ---------- */
+section{padding:100px 0}
+.titulo{max-width:640px;margin-bottom:48px}
+.titulo h2{font-size:clamp(2rem,3.6vw,2.8rem);margin:10px 0 14px}
+.titulo p{color:var(--suave);font-size:1.05rem}
+
+/* propiedades */
+.grilla{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.tarjeta{background:#fff;border-radius:var(--radio);overflow:hidden;box-shadow:0 6px 24px rgba(21,36,31,.07);transition:transform .25s,box-shadow .25s;cursor:pointer}
+.tarjeta:hover{transform:translateY(-4px);box-shadow:0 14px 34px rgba(21,36,31,.13)}
+.tarjeta .media{aspect-ratio:4/3}
+.tarjeta .media img{transition:transform .6s}
+.tarjeta:hover .media img{transform:scale(1.05)}
+.chip{position:absolute;top:12px;left:12px;z-index:2;background:rgba(21,36,31,.85);color:#fff;font-size:.72rem;font-weight:600;padding:5px 10px;border-radius:999px;display:flex;gap:6px;align-items:center}
+.chip svg{width:13px;height:13px}
+.tarjeta-cuerpo{padding:18px 20px 20px}
+.precio{font-family:Fraunces,serif;font-size:1.35rem;color:var(--verde);font-weight:600}
+.tarjeta h3{font-family:Inter,sans-serif;font-size:1rem;font-weight:600;margin:4px 0 2px;color:var(--texto)}
+.zona{color:var(--suave);font-size:.88rem}
+.datos{display:flex;gap:14px;margin-top:14px;padding-top:14px;border-top:1px solid var(--arena-2);font-size:.82rem;color:var(--suave)}
+
+/* destacada */
+.destacada{background:#fff}
+.destacada-grid{display:grid;grid-template-columns:1.35fr 1fr;gap:56px;align-items:center}
+.visor{display:grid;gap:12px}
+.visor .principal{aspect-ratio:16/10;border-radius:var(--radio)}
+.miniaturas{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.miniaturas button{aspect-ratio:16/10;border-radius:10px;border:2px solid transparent;padding:0;cursor:pointer;opacity:.7;transition:opacity .2s,border-color .2s}
+.miniaturas button.activa,.miniaturas button:hover{opacity:1;border-color:var(--teja)}
+.miniaturas span{position:absolute;bottom:6px;left:8px;z-index:2;font-size:.7rem;font-weight:600;color:#fff;text-shadow:0 1px 4px rgba(0,0,0,.6)}
+.ficha h2{font-size:2.3rem;margin:10px 0 6px}
+.ficha .precio{font-size:1.8rem;margin:14px 0 22px}
+.caracteristicas{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-bottom:28px}
+.caracteristicas div{background:var(--arena);border-radius:12px;padding:14px 16px}
+.caracteristicas b{display:block;font-size:1.1rem;color:var(--verde)}
+.caracteristicas small{color:var(--suave)}
+
+/* departamento */
+.depto .destacada-grid{grid-template-columns:1fr 1.35fr}
+.miniaturas.seis{grid-template-columns:repeat(6,1fr)}
+#entorno{background:#fff}
+.depto .caracteristicas div{background:#fff}
+/* entorno */
+.entorno-grid{display:grid;grid-template-columns:1fr 1.2fr;gap:56px;align-items:center}
+.mapa{aspect-ratio:4/3;border-radius:var(--radio)}
+.punto{position:absolute;z-index:2;transform:translate(-50%,-50%)}
+.punto i{display:block;width:16px;height:16px;border-radius:50%;background:var(--teja);border:3px solid #fff;box-shadow:0 0 0 6px rgba(196,101,58,.35);animation:latido 2s infinite}
+.punto span{position:absolute;left:22px;top:50%;transform:translateY(-50%);white-space:nowrap;background:#fff;color:var(--verde);font-size:.76rem;font-weight:600;padding:5px 10px;border-radius:999px;box-shadow:0 4px 14px rgba(0,0,0,.18)}
+@keyframes latido{50%{box-shadow:0 0 0 12px rgba(196,101,58,0)}}
+.distancias{list-style:none;display:grid;gap:12px}
+.distancias li{display:flex;justify-content:space-between;padding:14px 0;border-bottom:1px solid var(--arena-2)}
+.distancias b{color:var(--verde)}
+
+/* propietarios */
+.propietarios{background:var(--verde);color:#e9e3d8}
+.propietarios h2{color:#fff}
+.propietarios .titulo p{color:#c9c2b5}
+.pasos{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.paso{background:var(--verde-2);border-radius:var(--radio);padding:30px}
+.paso b{font-family:Fraunces,serif;font-size:2.2rem;color:var(--teja)}
+.paso h3{color:#fff;font-size:1.3rem;margin:8px 0 10px}
+.paso p{font-size:.95rem;color:#c9c2b5}
+
+/* contacto */
+.contacto-caja{display:grid;grid-template-columns:1fr 1fr;border-radius:20px;overflow:hidden;background:#fff;box-shadow:0 10px 40px rgba(21,36,31,.1)}
+.contacto-caja .media{min-height:420px}
+.form{padding:48px}
+.form h2{font-size:2.1rem;margin:10px 0 20px}
+.form input,.form select,.form textarea{width:100%;padding:13px 15px;border:1.5px solid var(--arena-2);border-radius:10px;font:1rem Inter,sans-serif;margin-bottom:12px;background:var(--arena);outline:none}
+.form input:focus,.form select:focus,.form textarea:focus{border-color:var(--teja)}
+.form .boton{width:100%;justify-content:center;margin-top:6px}
+
+/* footer */
+footer{background:#0f1a16;color:#9b968c;padding:36px 0;font-size:.88rem}
+footer .contenedor{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+footer .logo{font-size:1.1rem}
+
+.wsp{position:fixed;right:22px;bottom:22px;z-index:60;width:58px;height:58px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.wsp svg{width:30px;height:30px;fill:#fff}
+
+.revelar{opacity:0;transform:translateY(24px);transition:opacity .8s,transform .8s}
+.revelar.visible{opacity:1;transform:none}
+
+@media (max-width:980px){
+  .grilla{grid-template-columns:repeat(2,1fr)}
+  .destacada-grid,.depto .destacada-grid,.entorno-grid,.contacto-caja{grid-template-columns:1fr}
+  .depto .ficha{order:2}
+  .pasos{grid-template-columns:1fr}
+  .nav{display:none}
+  .franja .contenedor{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:600px){
+  .miniaturas.seis{grid-template-columns:repeat(3,1fr)}
+  section{padding:70px 0}
+  .grilla{grid-template-columns:1fr}
+  .buscador{grid-template-columns:1fr}
+  .buscador label:first-child{border-radius:12px 12px 0 0}
+  .buscador .boton{border-radius:0 0 12px 12px;justify-content:center}
+  .hero-contenido{padding-bottom:56px}
+  .vuelo{display:none}
+  .form{padding:30px 22px}
+  .contacto-caja .media{min-height:240px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="header" id="header">
+  <div class="contenedor">
+    <a href="#" class="logo">
+      <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M4 27 L16 6 L28 27 Z"/><path d="M11 27 L16 18 L21 27"/></svg>
+      Altura
+    </a>
+    <nav class="nav">
+      <a href="#propiedades">Propiedades</a>
+      <a href="#destacada">Destacada</a>
+      <a href="#departamento">Departamento</a>
+      <a href="#entorno">Entorno</a>
+      <a href="#propietarios">Vendé con nosotros</a>
+    </nav>
+    <a href="#contacto" class="boton">Contactanos</a>
+  </div>
+</header>
+
+<!-- HERO: video de drone -->
+<section class="hero" style="padding:0">
+  <div class="media">
+    <video src="media/1-hero.mp4" autoplay muted loop playsinline poster="media/casa.webp"></video>
+  </div>
+  <div class="contenedor hero-contenido">
+    <span class="etiqueta">Inmobiliaria con relevamiento aéreo</span>
+    <h1>Conocé tu próxima casa antes de visitarla.</h1>
+    <p>Cada propiedad con video de drone, recorrido completo y todo su entorno. Para que elijas mejor y sin perder tiempo.</p>
+    <form class="buscador" onsubmit="event.preventDefault();document.getElementById('propiedades').scrollIntoView()">
+      <label>Ubicación
+        <select><option>Barrios cerrados</option><option>Ciudad</option><option>Campo y quintas</option></select>
+      </label>
+      <label>Tipo
+        <select><option>Casa</option><option>Departamento</option><option>Lote</option><option>Quinta</option></select>
+      </label>
+      <label>Operación
+        <select><option>Venta</option><option>Alquiler</option></select>
+      </label>
+      <button class="boton" type="submit">Buscar</button>
+    </form>
+  </div>
+  <div class="vuelo"><i></i> Toma aérea real de la propiedad</div>
+</section>
+
+<div class="franja">
+  <div class="contenedor">
+    <div><b>100%</b><span>de las propiedades con video aéreo</span></div>
+    <div><b>4K</b><span>tomas de drone estabilizadas</span></div>
+    <div><b>+40%</b><span>consultas más calificadas</span></div>
+    <div><b>24 h</b><span>para relevar y publicar tu propiedad</span></div>
+  </div>
+</div>
+
+<!-- PROPIEDADES -->
+<section id="propiedades">
+  <div class="contenedor">
+    <div class="titulo revelar">
+      <span class="etiqueta">Propiedades</span>
+      <h2>Mirá cada propiedad desde arriba</h2>
+      <p>Fotos y videos aéreos de cada inmueble, para entender el terreno, la orientación y lo que hay alrededor.</p>
+    </div>
+    <div class="grilla">
+      <a href="#destacada" class="tarjeta revelar">
+        <div class="media"><img src="media/casa-chica.webp" alt="Vista aérea de casa moderna con pileta" loading="lazy"><span class="chip"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>Video aéreo</span></div>
+        <div class="tarjeta-cuerpo"><div class="precio">USD 385.000</div><h3>Casa moderna con pileta</h3><div class="zona">Barrio Los Álamos</div>
+          <div class="datos"><span>4 amb.</span><span>3 baños</span><span>220 m²</span></div></div>
+      </a>
+      <a href="#contacto" class="tarjeta revelar">
+        <div class="media"><img src="media/lote-chica.webp" alt="Vista cenital de lote residencial" loading="lazy"><span class="chip"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>Video aéreo</span></div>
+        <div class="tarjeta-cuerpo"><div class="precio">USD 68.000</div><h3>Lote residencial</h3><div class="zona">Barrio El Mirador</div>
+          <div class="datos"><span>15 × 40 m</span><span>600 m²</span><span>Servicios</span></div></div>
+      </a>
+      <a href="#departamento" class="tarjeta revelar">
+        <div class="media"><img src="media/depto-terraza-chica.webp" alt="Terraza con pileta del edificio, vista de la ciudad" loading="lazy"><span class="chip"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>Video aéreo</span></div>
+        <div class="tarjeta-cuerpo"><div class="precio">USD 142.000</div><h3>Departamento con terraza</h3><div class="zona">Centro · Piso 7</div>
+          <div class="datos"><span>3 amb.</span><span>2 baños</span><span>84 m²</span></div></div>
+      </a>
+      <a href="#contacto" class="tarjeta revelar">
+        <div class="media"><img src="media/quinta-chica.webp" alt="Casa quinta en el campo vista desde el aire" loading="lazy"><span class="chip"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>Video aéreo</span></div>
+        <div class="tarjeta-cuerpo"><div class="precio">USD 260.000</div><h3>Casa quinta con parque</h3><div class="zona">Zona rural · Ruta 36</div>
+          <div class="datos"><span>5 amb.</span><span>1,5 ha</span><span>Pileta</span></div></div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- DESTACADA -->
+<section class="destacada" id="destacada">
+  <div class="contenedor destacada-grid">
+    <div class="visor revelar">
+      <div class="media principal">
+        <video src="media/3-casa-vuelo.mp4" autoplay muted loop playsinline poster="media/casa.webp"></video>
+      </div>
+      <div class="miniaturas">
+        <button class="media activa" data-tipo="video" data-src="media/3-casa-vuelo.mp4" data-poster="media/casa.webp"><img src="media/casa-chica.webp" alt=""><span>Vuelo 360°</span></button>
+        <button class="media" data-tipo="img" data-src="media/casa.webp"><img src="media/casa-chica.webp" alt=""><span>Vista aérea</span></button>
+        <button class="media" data-tipo="img" data-src="media/casa-interior.webp"><img src="media/casa-interior-chica.webp" alt=""><span>Interior</span></button>
+      </div>
+    </div>
+    <div class="ficha revelar">
+      <span class="etiqueta">Propiedad destacada</span>
+      <h2>Casa moderna con pileta</h2>
+      <div class="zona">Barrio Los Álamos · Lote 214</div>
+      <div class="precio">USD 385.000</div>
+      <div class="caracteristicas">
+        <div><b>220 m²</b><small>cubiertos</small></div>
+        <div><b>800 m²</b><small>de terreno</small></div>
+        <div><b>4 ambientes</b><small>3 dormitorios</small></div>
+        <div><b>Pileta</b><small>y parque con deck</small></div>
+      </div>
+      <a href="#contacto" class="boton">Coordinar una visita</a>
+    </div>
+  </div>
+</section>
+
+<!-- DEPARTAMENTO -->
+<section class="depto" id="departamento">
+  <div class="contenedor destacada-grid">
+    <div class="ficha revelar">
+      <span class="etiqueta">Departamento</span>
+      <h2>Departamento con balcón y terraza</h2>
+      <div class="zona">Centro · Piso 7 · Vista abierta a la ciudad</div>
+      <div class="precio">USD 142.000</div>
+      <div class="caracteristicas">
+        <div><b>84 m²</b><small>totales</small></div>
+        <div><b>3 ambientes</b><small>2 dormitorios</small></div>
+        <div><b>Balcón</b><small>con vista abierta</small></div>
+        <div><b>Amenities</b><small>terraza con pileta y parrilla</small></div>
+      </div>
+      <a href="#contacto" class="boton">Coordinar una visita</a>
+    </div>
+    <div class="visor revelar">
+      <div class="media principal"><img src="media/depto-living.webp" alt="Living comedor del departamento con vista a la ciudad"></div>
+      <div class="miniaturas seis">
+        <button class="media activa" data-tipo="img" data-src="media/depto-living.webp"><img src="media/depto-living-chica.webp" alt=""><span>Living</span></button>
+        <button class="media" data-tipo="img" data-src="media/depto-cocina.webp"><img src="media/depto-cocina-chica.webp" alt=""><span>Cocina</span></button>
+        <button class="media" data-tipo="img" data-src="media/depto-dormitorio.webp"><img src="media/depto-dormitorio-chica.webp" alt=""><span>Dormitorio</span></button>
+        <button class="media" data-tipo="img" data-src="media/depto-bano.webp"><img src="media/depto-bano-chica.webp" alt=""><span>Baño</span></button>
+        <button class="media" data-tipo="img" data-src="media/depto-balcon.webp"><img src="media/depto-balcon-chica.webp" alt=""><span>Balcón</span></button>
+        <button class="media" data-tipo="img" data-src="media/depto-terraza.webp"><img src="media/depto-terraza-chica.webp" alt=""><span>Terraza</span></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ENTORNO -->
+<section id="entorno">
+  <div class="contenedor entorno-grid">
+    <div class="titulo revelar" style="margin:0">
+      <span class="etiqueta">El entorno</span>
+      <h2>No es solo la casa: es el barrio</h2>
+      <p>Con el relevamiento aéreo ves qué hay alrededor antes de moverte de tu casa.</p>
+      <ul class="distancias" style="margin-top:24px">
+        <li><span>Club house y canchas</span><b>3 min</b></li>
+        <li><span>Laguna y espacios verdes</span><b>5 min</b></li>
+        <li><span>Colegio</span><b>8 min</b></li>
+        <li><span>Centro de la ciudad</span><b>15 min</b></li>
+      </ul>
+    </div>
+    <div class="media mapa revelar">
+      <img src="media/casa.webp" alt="Vista aérea de la propiedad y el barrio" loading="lazy">
+      <div class="punto" style="left:52%;top:62%"><i></i><span>La propiedad</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- PROPIETARIOS -->
+<section class="propietarios" id="propietarios">
+  <div class="contenedor">
+    <div class="titulo revelar">
+      <span class="etiqueta">Para propietarios</span>
+      <h2>Tu propiedad, mostrada como se merece</h2>
+      <p>Las publicaciones con video aéreo se destacan en portales y redes, y traen consultas de gente que ya sabe lo que va a ver.</p>
+    </div>
+    <div class="pasos">
+      <div class="paso revelar"><b>01</b><h3>Relevamiento con drone</h3><p>Volamos la propiedad y su entorno: fachada, terreno, accesos y barrio.</p></div>
+      <div class="paso revelar"><b>02</b><h3>Página propia</h3><p>Armamos una ficha con video, galería, ubicación y contacto directo por WhatsApp.</p></div>
+      <div class="paso revelar"><b>03</b><h3>Difusión</h3><p>Publicamos en portales y redes con videos verticales listos para Reels y Estados.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACTO -->
+<section id="contacto">
+  <div class="contenedor">
+    <div class="contacto-caja revelar">
+      <div class="media"><img src="media/quinta.webp" alt="" loading="lazy"></div>
+      <form class="form" onsubmit="event.preventDefault();this.querySelector('.boton').textContent='¡Gracias! Te contactamos a la brevedad'">
+        <span class="etiqueta">Contacto</span>
+        <h2>¿Buscás o querés vender?</h2>
+        <input type="text" placeholder="Nombre" required>
+        <input type="tel" placeholder="Teléfono / WhatsApp" required>
+        <select><option>Quiero comprar</option><option>Quiero alquilar</option><option>Quiero vender mi propiedad</option></select>
+        <textarea rows="3" placeholder="Contanos qué estás buscando"></textarea>
+        <button class="boton" type="submit">Enviar consulta</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="contenedor">
+    <a href="#" class="logo"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" width="24" height="24"><path d="M4 27 L16 6 L28 27 Z"/><path d="M11 27 L16 18 L21 27"/></svg>Altura Propiedades</a>
+    <span>Sitio demo · Diseño, desarrollo y tomas aéreas por <a href="https://klabsoftware.com.ar" style="color:#fff">Klab Soft</a></span>
+  </div>
+</footer>
+
+<a href="#contacto" class="wsp" aria-label="Escribinos por WhatsApp"><svg viewBox="0 0 24 24"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5 2.5 1 3 .8 3.6.7.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.2-.3-.3-.6-.4zM12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg></a>
+
+<script>
+// si una toma todavía no está, se queda el degradé de fondo
+document.querySelectorAll('img').forEach(i=>i.addEventListener('error',()=>i.style.visibility='hidden'));
+function sinVideo(v){const p=v.getAttribute('poster');if(!p){v.style.visibility='hidden';return}const i=new Image();i.src=p;i.alt='';v.replaceWith(i)}
+document.querySelectorAll('video').forEach(v=>{v.addEventListener('error',()=>sinVideo(v),true);if(v.error)sinVideo(v)});
+
+const header=document.getElementById('header');
+addEventListener('scroll',()=>header.classList.toggle('solido',scrollY>60),{passive:true});
+
+// galería de la propiedad destacada
+document.querySelectorAll('.visor').forEach(v=>{
+  const principal=v.querySelector('.principal'), botones=v.querySelectorAll('.miniaturas button');
+  botones.forEach(b=>b.addEventListener('click',()=>{
+    botones.forEach(x=>x.classList.remove('activa'));
+    b.classList.add('activa');
+    principal.innerHTML=b.dataset.tipo==='video'
+      ?`<video src="${b.dataset.src}" poster="${b.dataset.poster||''}" autoplay muted loop playsinline onerror="sinVideo(this)"></video>`
+      :`<img src="${b.dataset.src}" alt="">`;
+  }));
+});
+
+// aparición suave al scrollear
+const obs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');obs.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.revelar').forEach(el=>obs.observe(el));
+</script>
+</body>
+</html>
