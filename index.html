@@ -106,7 +106,8 @@ section{padding:100px 0}
 .depto .caracteristicas div{background:#fff}
 /* entorno */
 .entorno-grid{display:grid;grid-template-columns:1fr 1.2fr;gap:56px;align-items:center}
-.mapa{aspect-ratio:4/3;border-radius:var(--radio)}
+.mapa{aspect-ratio:16/9;border-radius:var(--radio)}
+.punto.izq span{left:auto;right:22px}
 .punto{position:absolute;z-index:2;transform:translate(-50%,-50%)}
 .punto i{display:block;width:16px;height:16px;border-radius:50%;background:var(--teja);border:3px solid #fff;box-shadow:0 0 0 6px rgba(196,101,58,.35);animation:latido 2s infinite}
 .punto span{position:absolute;left:22px;top:50%;transform:translateY(-50%);white-space:nowrap;background:#fff;color:var(--verde);font-size:.76rem;font-weight:600;padding:5px 10px;border-radius:999px;box-shadow:0 4px 14px rgba(0,0,0,.18)}
@@ -328,8 +329,10 @@ footer .logo{font-size:1.1rem}
       </ul>
     </div>
     <div class="media mapa revelar">
-      <img src="media/casa.webp" alt="Vista aérea de la propiedad y el barrio" loading="lazy">
-      <div class="punto" style="left:52%;top:62%"><i></i><span>La propiedad</span></div>
+      <img src="media/barrio.webp" alt="Vista aérea del barrio con la laguna, el club house y las canchas" loading="lazy">
+      <div class="punto" style="left:17%;top:40%"><i></i><span>Laguna</span></div>
+      <div class="punto izq" style="left:74%;top:47%"><i></i><span>Club house</span></div>
+      <div class="punto izq" style="left:75%;top:74%"><i></i><span>La propiedad</span></div>
     </div>
   </div>
 </section>
